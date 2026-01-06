@@ -1,0 +1,14 @@
+条件表达式的简化形式
+eg：
+    比较两个变量的大小
+    a=int(input())
+    b=int(input())
+    if a>b:
+        print('a>b')
+    else:
+        print('a<b')
+
+    上述内容可以简化成为
+    print((1) if a>b else (2))
+    如果if的条件表达式结果为True，则执行左侧表达式(1)
+    否则执行右侧表达式(2)

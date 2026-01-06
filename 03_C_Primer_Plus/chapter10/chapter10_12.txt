@@ -1,0 +1,202 @@
+1.下面的程序将打印什么内容？
+#include <stdio.h>
+int main(void)
+{
+int ref[] = { 8, 4, 0, 2 };
+int *ptr;
+int index;
+for (index = 0, ptr = ref; index < 4; index++, ptr++)
+printf("%d %d\n", ref[index], *ptr);
+return 0;
+}
+
+答： 
+8 8
+4 4
+0 0
+2 2
+
+对！
+
+2.在复习题1中，ref有多少个元素？
+
+答：
+4个元素
+对！因为初始化列表中的值是4个
+
+
+3.在复习题1中，ref的地址是什么？ref + 1是什么意思？++ref指向什
+么？
+
+答：
+ref的地址是&ref,或者ptr 
+ref + 1是指，数组头元素的地址加1个int类型的字节，也就是&ref[1]
+++ref指向ref[1]
+
+错！
+数组名ref指向该数组的首元素（整数8）。
+表达式ref + 1指向该数组的第2个元素（整数4）。
+++ref不是有效的表达式，因为ref是一个常量，不是变量。
+
+
+4.在下面的代码中，*ptr和*(ptr + 2)的值分别是什么？
+a.
+int *ptr;
+int torf[2][2] = {12, 14, 16};
+ptr = torf[0];
+b.
+int * ptr;
+int fort[2][2] = { {12}, {14,16} };
+ptr = fort[0];
+
+答：
+a.
+*ptr = 12
+*(ptr + 2) = 16
+
+b.
+*ptr = 12
+*(ptr + 2) = 14
+
+对！
+
+5.在下面的代码中，**ptr和**(ptr + 1)的值分别是什么？
+a.
+int (*ptr)[2];
+int torf[2][2] = {12, 14, 16};
+ptr = torf;
+b.
+int (*ptr)[2];
+int fort[2][2] = { {12}, {14,16} };
+ptr = fort;
+
+答：
+a.
+**ptr = {12}
+**(ptr + 1) = {16}
+
+b.
+**ptr = {12}
+**(ptr + 1) = {14}
+
+对！
+
+6.假设有下面的声明：
+int grid[30][100];
+a.用1种写法表示grid[22][56]
+b.用2种写法表示grid[22][0]
+c.用3种写法表示grid[0][0]
+
+答：
+a. grid[22][56]                 错！&grid[22][56]
+b. grid[22][0]  **ptr[22]       错！&grid[22][0]    或者 grid[22] 
+c. grid[0][0]   **ptr  grid     错！&grid[0][0]     或者 grid[0]    或者 (int*)grid
+
+
+
+7.正确声明以下各变量：
+a.digits是一个内含10个int类型值的数组
+b.rates是一个内含6个float类型值的数组
+c.mat是一个内含3个元素的数组，每个元素都是内含5个整数的数组
+d.psa是一个内含20个元素的数组，每个元素都是指向int的指针
+e.pstr是一个指向数组的指针，该数组内含20个char类型的值
+
+答：
+a. int digits[10];      对！
+b. float rates[6];      对！
+c. int mat[3][5];       对！
+d. int * psa[20];       对！
+e. char pstr[][20];     对！也可以写成char (*pstr) [20]
+
+
+8.
+a.声明一个内含6个int类型值的数组，并初始化各元素为1、2、4、8、
+16、32
+b.用数组表示法表示a声明的数组的第3个元素（其值为4）
+c.假设编译器支持C99/C11标准，声明一个内含100个int类型值的数组，
+并初始化最后一个元素为-1，其他元素不考虑
+d.假设编译器支持C99/C11标准，声明一个内含100个int类型值的数组，
+并初始化下标为5、10、11、12、3的元素为101，其他元素不考虑
+
+答：
+a. int rates[6] = {1,2,4,8,16,32};                      对！
+b. rates[2];                                            对！
+c. int rate[100] = {[99] = -1};                         对！
+d. int rate[100] = {[5]=[10]=[11]=[12]=[3]=101};        错！int rate[100] = {[5]=101，[10]=101，101，101，101}; 
+
+9.内含10个元素的数组下标范围是什么？
+
+答：0~9
+对！
+
+10.假设有下面的声明：
+float rootbeer[10], things[10][5], *pf, value = 2.2;
+int i = 3;
+判断以下各项是否有效：
+a.rootbeer[2] = value;
+b.scanf("%f", &rootbeer );
+c.rootbeer = value;
+d.printf("%f", rootbeer);
+e.things[4][4] = rootbeer[3];
+f.things[5] = rootbeer;
+g.pf = value;
+h.pf = rootbeer;
+
+答：
+a. 有效 左边float值，右边float值                            对！
+b. 无效 rootbeer是数组名，等效于指针                        对！
+c. 无效 左边数组名，指针，右边float值                       对！
+d. 无效 rootbeer是数组名，等效于指针                        对！
+e. 有效 左边float值，右边float值                            对！
+f. 无效 左边内含5个float的数组，右边内含10个float的数组     对！原因错误！不能用数组赋值
+g. 无效 左边指针，右边float值                               对！
+h. 有效 左边指针，右边数组名，指针                          对！
+
+
+11.声明一个800×600的int类型数组。
+
+答：
+int rate[800][600];     对！
+
+12.下面声明了3个数组：
+double trots[20];
+short clops[10][30];
+long shots[5][10][15];
+a.分别以传统方式和以变长数组为参数的方式编写处理trots数组的void
+函数原型和函数调用
+b.分别以传统方式和以变长数组为参数的方式编写处理clops数组的void
+函数原型和函数调用
+c.分别以传统方式和以变长数组为参数的方式编写处理shots数组的void
+函数原型和函数调用
+
+答：
+a. 
+函数原型: void a(int row, double temp[row]);
+函数调用: a(20,trots[20]);
+对！
+
+
+b. 
+函数原型: void b(int row, int col, double temp[row][col]);
+函数调用: b(10, 30, clops[10][30]);
+对！
+
+b. 
+函数原型: void c(int temp, int row, int col, double temp[temp][row][col]);
+函数调用: c(5, 10, 15, shots[5][10][15]);
+对！
+
+
+
+
+13.下面有两个函数原型：
+void show(const double ar[], int n); // n是数组元素的个数
+void show2(const double ar2[][3], int n); // n是二维数组的行数
+a.编写一个函数调用，把一个内含8、3、9和2的复合字面量传递给
+show()函数。
+b.编写一个函数调用，把一个2行3列的复合字面量（8、3、9作为第1
+行，5、4、1作为第2行）传递给show2()函数。
+
+答：
+a. show({8,3,9,2},4);           错！show((int[4]){8,3,9,2},4)
+b. show2({{8,3,9},{5,4,1}},2);  错！show2((int[][3]){{8,3,9},{5,4,1}},2)

@@ -1,0 +1,150 @@
+1.再次运行程序清单 4.1，但是在要求输入名时，请输入名和姓（根据
+英文书写习惯，名和姓中间有一个空格），看看会发生什么情况？为什么？
+
+答: 还是只会识别到名，同时在第二次输入时，直接使用了姓作为值
+第一个scanf()识别到了名后面的空格后停止，
+第二个scanf()直接读取姓作为值
+对！程序无法运行，第二个scanf()直接读取缓冲区中的姓
+
+2.假设下列示例都是完整程序中的一部分，它们打印的结果分别是什
+么？
+a.printf("He sold the painting for $%2.2f.\n", 2.345e2);    
+b.printf("%c%c%c\n", 'H', 105, '\41');
+c.#define Q "His Hamlet was funny without being vulgar."
+printf("%s\nhas %dcharacters.\n", Q, strlen(Q));
+d.printf("Is %2.2e the same as %2.2f?\n", 1201.0, 1201.0);
+
+答: 
+a.He sold the painting for $234.50              对！
+b.H105)                                         错！Hi！
+第1个字符是字符常量；第2个字符由十进制整数转换而来；第3个字符是八进制字符常量的ASCII表示
+c.His Hamlet was funny without being vulgar.    对！
+has 42 characters.
+d.Is 1.201e3 the same as 1201.00?               错！1.20e3，精度2位
+
+
+3.在第2题的c中，要输出包含双引号的字符串Q，应如何修改？
+
+答:printf("\"%s\nhas %dcharacters.\n\"", Q, strlen(Q));
+对！
+
+4.找出下面程序中的错误。
+define B booboo
+define X 10
+main(int)
+{
+int age;
+char name;
+printf("Please enter your first name.");
+scanf("%s", name);
+printf("All right, %c, what's your age?\n", name);
+scanf("%f", age);
+xp = age + X;
+printf("That's a %s! You must be at least %d.\n", B, xp);
+rerun 0;
+}
+
+答:
+1.define前缺少#
+2.int main(int)
+3.scanf("%s",$name);scanf("%f", &age);
+不完整！
+4.define B booboo 中改为 "booboo"
+5.申明所有变量，int xp;
+6.把name声明为数组,char name[40]
+7.printf("All right, %c, what's your age?\n", name);中改为 %s
+8.最后是return 0;
+
+
+5.假设一个程序的开头是这样：
+#define BOOK "War and Peace"
+int main(void)
+{
+float cost =12.99;
+float percent = 80.0;
+请构造一个使用BOOK、cost和percent的printf()语句，打印以下内容：
+This copy of "War and Peace" sells for $12.99.
+That is 80% of list.
+
+答:
+printf("This copy of \"%s\" sells for $%0.2f.\n \
+That is %d%% of list.",BOOK,cost,percent)
+对！
+
+6.打印下列各项内容要分别使用什么转换说明？
+a.一个字段宽度与位数相同的十进制整数
+b.一个形如8A、字段宽度为4的十六进制整数
+c.一个形如232.346、字段宽度为10的浮点数
+d.一个形如2.33e+002、字段宽度为12的浮点数
+e.一个字段宽度为30、左对齐的字符串
+
+答:
+a.%d            对！
+b.%4x           对！
+c.%10.3f        对！
+d.%12.2e        对！
+e.%-30s         对！
+
+7.打印下面各项内容要分别使用什么转换说明？
+a.字段宽度为15的unsigned long类型的整数
+b.一个形如0x8a、字段宽度为4的十六进制整数
+c.一个形如2.33E+02、字段宽度为12、左对齐的浮点数
+d.一个形如+232.346、字段宽度为10的浮点数
+e.一个字段宽度为8的字符串的前8个字符
+
+答:
+a.%15ul         错！%15lu
+b.%4#X          错！%#4x
+c.%-12.2e       对！
+d.%010.3f       错！%+10.3f
+e.%8.8s         对！
+
+8.打印下面各项内容要分别使用什么转换说明？
+a.一个字段宽度为6、最少有4位数字的十进制整数
+b.一个在参数列表中给定字段宽度的八进制整数
+c.一个字段宽度为2的字符
+d.一个形如+3.13、字段宽度等于数字中字符数的浮点数
+e.一个字段宽度为7、左对齐字符串中的前5个字符
+
+答:
+a.%6.4d         对！
+b.%o            错！%*o
+c.%2s           错！%2c
+d.%0*.2f        错！%+0.2f
+e.%-7.5s        对！
+
+9.分别写出读取下列各输入行的scanf()语句，并声明语句中用到变量和
+数组。
+a.101
+b.22.32 8.34E−09
+c.linguini
+d.catch 22
+e.catch 22 （但是跳过catch）
+
+答:
+a. int num;scanf("%d",&num);                        对！
+b. double num1,num2;scanf("%f %e",&num1,&num2);     对！
+c. char str[10];scanf("%s",str);                    对！
+d. char str[10];int num;scanf("%s %d",str,&num);    对！
+e. int num;?????            改正！！scanf("%*s %d", &value);
+
+
+10.什么是空白？
+答:空格，换行符，回车
+错！
+空白包括空格、制表符和换行符。C 语言使用空白分隔记号。
+scanf()使用空白分隔连续的输入项。
+
+11.下面的语句有什么问题？如何修正？
+printf("The double type is %z bytes..\n", sizeof(double));
+答:%zd
+对！
+
+
+12.假设要在程序中用圆括号代替花括号，以下方法是否可行？
+#define ( {
+#define ) }
+
+答: 不可行，程序中的所有括号都被替换成了花括号。
+对！可替换，但预处理器无法区分圆括号和花括号。
+

@@ -1,0 +1,102 @@
+1.putchar(getchar())是一个有效表达式，它实现什么功能？
+getchar(putchar())是否也是有效表达式？
+
+答：
+putchar(getchar())将输入字符重新输出
+getchar(putchar())是一个有效表达式
+
+错！
+putchar(getchar())使程序读取下一个输入字符并打印出来。
+getchar()的返回值是putchar()的参数。但getchar(putchar())是无效的表达式，
+因为getchar()不需要参数，而putchar()需要一个参数。
+
+2.下面的语句分别完成什么任务？
+a.putchar('H');
+b.putchar('\007');
+c.putchar('\n');
+d.putchar('\b');
+
+答：
+a. 打印字符'H'      对！
+b. 打印字符''?      如果系统使用ASCII，会发出一声警报
+c. 打印换行符       对！
+d. 打印退格符       对！
+
+3.假设有一个名为 count 的可执行程序，用于统计输入的字符数。设计
+一个使用 count 程序统计essay文件中字符数的命令行，并把统计结果保存在
+essayct文件中。
+
+答：
+count < essay > essayct 
+对！
+
+4.给定复习题3中的程序和文件，下面哪一条是有效的命令？
+a.essayct <essay
+b.count essay
+c.essay >count
+
+答：
+a. 无效，两边都是文本文件         对！
+b. 无效，没有指令符              对！
+c. 有效                         错！无效指令count指令程序应该在最左边？
+
+5.EOF是什么？
+答：
+全称是"End of File"，指代文件结束符，在stdio.h头文件中被定义为-1
+
+对！
+EOF是由getchar()和scanf()返回的信号（一个特殊值），表明函数检测到文件结尾。
+
+6.对于给定的输出（ch是int类型，而且是缓冲输入），下面各程序段的
+输出分别是什么？
+
+a.输入如下：
+If you quit, I will.[enter]
+程序段如下：
+while ((ch = getchar()) != 'i')
+putchar(ch);
+
+b.输入如下：
+Harhar[enter]
+程序段如下：
+while ((ch = getchar()) != '\n')
+{
+putchar(ch++);
+putchar(++ch);
+}
+
+答：
+a. If you qu        对！
+b. HJacrthjacrt     对！     
+
+7.C如何处理不同计算机系统中的不同文件和换行约定？
+答：
+约定了统一的IO标准输入输出文件，stdio头文件
+
+不全对！
+C的标准I/O库把不同的文件映射为统一的流来统一处理
+
+8.在使用缓冲输入的系统中，把数值和字符混合输入会遇到什么潜在的
+问题？
+
+答：
+一般使用getchar()函数获取字符输入，scanf()函数获取数值输入
+scanf()函数在获取数值输入时，会跳过' ','\n'（空格，换行）等内容
+而getchar()函数会识别这些字符内容
+
+对！
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

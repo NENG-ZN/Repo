@@ -1,0 +1,184 @@
+1.实际参数和形式参数的区别是什么？
+
+答：
+实参是在main()中调用函数时传递的值
+形参是函数内部定义的变量
+
+对！
+
+
+
+2.根据下面各函数的描述，分别编写它们的ANSI C函数头。注意，只需
+写出函数头，不用写函数体。
+a.donut()接受一个int类型的参数，打印若干（参数指定数目）个0
+b.gear()接受两个int类型的参数，返回int类型的值
+c.guess()不接受参数，返回一个int类型的值
+d.stuff_it()接受一个double类型的值和double类型变量的地址，把第1个
+值储存在指定位置
+
+答：
+a. void donut(int);                 对！
+b. int gear(int,int);               对！
+c. int guess(void);                 对！
+d. void stuff_it(double,double *)   对！
+
+3.根据下面各函数的描述，分别编写它们的ANSI C函数头。注意，只需
+写出函数头，不用写函数体。
+a.n_to_char()接受一个int类型的参数，返回一个char类型的值
+b.digit()接受一个double类型的参数和一个int类型的参数，返回一个int类
+型的值
+c.which()接受两个可储存double类型变量的地址，返回一个double类型
+的地址
+d.random()不接受参数，返回一个int类型的值
+
+答：
+a. char n_to_char(int);                 对！
+b. int digit(double, int);              对！
+c. double which(double *, double *);    错！double * which(double *, double *);
+d. int random(void);                    对！
+
+4.设计一个函数，返回两整数之和。
+
+答：
+int sum(int num1,int num2){
+    return num1+num2;
+}
+
+对！
+
+5.如果把复习题4改成返回两个double类型的值之和，应如何修改函数？
+
+答：
+double sum(double num1,double num2){
+    return num1+num2;
+}
+
+对！
+
+6.设计一个名为alter()的函数，接受两个int类型的变量x和y，把它们的
+值分别改成两个变量之和以及两变量之差。
+
+答：
+void alter(int x, int y){
+    int temp;
+    temp = x;
+    x = x + y;
+    y = temp - y;
+}
+
+错！需要使用指针
+
+void alter(int* x, int* y){
+    int temp;
+    temp = *x;
+    *x = *x + *y;
+    *y = temp - *y;
+}
+
+
+
+7.下面的函数定义是否正确？
+void salami(num)
+{
+int num, count;
+for (count = 1; count <= num; num++)
+printf(" O salami mio!\n");
+}
+
+答：
+不正确
+参数没有定义数据类型        对！
+参数和函数体内名称相同      错！
+补充：num++ 改为 count++
+
+8.编写一个函数，返回3个整数参数中的最大值。
+答：
+int compare(int num1, int num2, int num3){
+    int temp;
+    if(num1 > num2) 
+        if(num1 > num3)
+            temp = num1;
+        else if(num2 < num3)
+            temp = num3;
+    else 
+        if(num2 > num3)
+            temp = num2;
+        else if(num1 < num3)
+            temp = num3;
+    return temp;
+}
+
+对！
+
+
+9.给定下面的输出：
+Please choose one of the following:
+1) copy files 2) move files
+3) remove files 4) quit
+Enter the number of your choice:
+
+a.编写一个函数，显示一份有4个选项的菜单，提示用户进行选择（输
+出如上所示）。
+
+b.编写一个函数，接受两个int类型的参数分别表示上限和下限。该函数
+从用户的输入中读取整数。如果整数超出规定上下限，函数再次打印菜单
+（使用a部分的函数）提示用户输入，然后获取一个新值。如果用户输入的
+整数在规定范围内，该函数则把该整数返回主调函数。如果用户输入一个非
+整数字符，该函数应返回4。
+
+c.使用本题a和b部分的函数编写一个最小型的程序。最小型的意思是，
+该程序不需要实现菜单中各选项的功能，只需显示这些选项并获取有效的响
+应即可。
+
+答：
+a. void menu(void){
+    printf("Please choose one of the following:\n");
+    printf("1) copy files 2) move files\n");
+    printf("3) remove files 4) quit\n");
+    printf("Enter the number of your choice:")
+}
+
+对！
+
+
+
+
+b. int compare(int upper, int lower){
+    int temp;
+    scanf("%d",&temp); 
+    
+    if(temp >= upper || temp <= lower){
+        menu();
+        scanf("%d",&temp);
+    }
+    else if(scanf("%d",&temp)!=1)
+        return 4;
+    else 
+        return temp;
+}
+
+对！
+
+c. int main(void){
+    
+    int upper,lower,result;
+    char choice;
+
+    menu();
+
+    while((choice = getchar()) != 'q'){
+        switch(choice){
+            case '1':printf("copy files\n");break;
+            case '2':printf("move files\n");break;
+            case '3':printf("remove files\n");break;
+        }
+        result = compare(upper,lower);
+    }
+
+
+
+    return 0;
+}
+
+不全对！
+需要在main()前面补充函数声明！

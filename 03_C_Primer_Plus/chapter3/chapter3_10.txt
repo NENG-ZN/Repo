@@ -1,0 +1,147 @@
+1.指出下面各种数据使用的合适数据类型（有些可使用多种数据类型）：
+a.East Simpleton的人口
+b.DVD影碟的价格
+c.本章出现次数最多的字母
+d.本章出现次数最多的字母次数
+答：a. int  b. float c. char d. int
+对！
+
+2.在什么情况下要用long类型的变量代替int类型的变量？
+答：变量值超出了int类型变量能存储的范围
+模糊！
+补充：如果要处理更大的值，那么使用一种在所有系统上都
+保证至少是 32 位的类型，可提高程序的可移植性。
+
+
+3.使用哪些可移植的数据类型可以获得32位有符号整数？选择的理由是什么？
+答：long int, double都可以获得
+错！
+如果要正好获得32位的整数，可以使用int32_t类型。要获得可储存至
+少32位整数的最小类型，可以使用int_least32_t类型。如果要为32位整数提
+供最快的计算速度，可以选择int_fast32_t类型（假设你的系统已定义了上述
+类型）。
+
+
+
+4.指出下列常量的类型和含义（如果有的话）：
+a.'\b'
+b.1066
+c.99.44
+d.0XAA
+e.2.0e30
+答：
+a. 转义字符：退格   错！char类型常量（但是储存为int类型）
+b. 整型：1066       对！
+c. 浮点型：99.44        对！
+d. 十六进制整型：0xAA       模糊！unsigned int类型
+e. 浮点型（指数表示）：2*10^30
+
+5.Dottie Cawm编写了一个程序，请找出程序中的错误。
+include <stdio.h>
+main
+(
+float g; h;
+float tax, rate;
+g = e21;
+tax = rate*g;
+)
+答：
+1.include前缺少#            对！
+2.main()无明确返回值        不准确！应该为int main(void){}
+3.变量h没有指定数据类型     对！
+4.变量g没有指定数据类型     错！e21前面应该有数字
+
+更正后的程序:
+#include <stdio.h>
+int main(void)
+{
+float g, h;
+float tax, rate;
+rate = 0.08;
+g = 1.0e5;
+tax = rate*g;
+h = g + tax;
+printf("You owe $%f plus $%f in taxes for a total of $%f.\n", g, tax, h);
+return 0;
+}
+
+
+6.写出下列常量在声明中使用的数据类型和在printf()中对应的转换说明：
+
+答：    常量        类型        转换说明（%转换字符）
+        12          int         %d                  对！
+        0X3         int         %X                  错！    unsigned int     %#X
+        'C'         char        %s                  错！     实际上是int      %c
+        2.34E07     float       %f                  错！                     %e
+        '\040'      char        %s                  错！     实际上是int      %c
+        7.0         float       %f                  对！
+        6L          long int    %ld                 对！
+        6.0f        float       %f                  对！
+        0x5.b6p12   double      %e                  错！                     %a   
+
+7.写出下列常量在声明中使用的数据类型和在printf()中对应的转换说明
+（假设int为16位）：
+
+答：    常量        类型        转换说明（%转换字符）
+        012         int         %o                  错！      unsigned int    %#o
+        2.9e05L     float       %f                  错！      long double     %Le
+        's'         char        %s                  错！      实际上是int      %c
+        100000      long int    %ld                 对！
+        '\n'        char        %s                  错！      实际上是int      %c
+        20.0f       float       %f                  对！
+        0x44        int         %h                  错！      unsigned int    %x
+        -40         signed int  %sd                 对！                
+
+8.假设程序的开头有下列声明：
+int imate = 2;
+long shot = 53456;
+char grade = 'A';
+float log = 2.71828;
+把下面printf()语句中的转换字符补充完整：
+printf("The odds against the %__ were %__ to 1.\n",
+imate, shot);
+printf("A score of %__ is not an %__ grade.\n", log,
+grade);
+
+答：d   ld   f   c
+对！
+
+9.假设ch是char类型的变量。分别使用转义序列、十进制值、八进制字
+符常量和十六进制字符常量把回车字符赋给ch（假设使用ASCII编码值）。
+
+答：?
+ch = '\r';
+ch = 13;
+ch = '\015'
+ch = '\xd
+
+10.修正下面的程序（在C中，/表示除以）。
+void main(int) / this program is perfect /
+{
+cows, legs integer;
+printf("How many cow legs did you count?\n);
+scanf("%c", legs);
+cows = legs / 4;
+printf("That implies there are %f cows.\n", cows)
+}
+
+答：
+1.注释错误，/* this program is perfect */
+2.？
+
+不完整！
+
+第1行：使用/*和*/把注释括起来，或者在注释前面使用//。
+第3行：int cows, legs;
+第4行：country？\n");
+第5行：把%c改为%d，把legs改为&legs。
+第7行：把%f改为%d。
+另外，在程序末尾还要加上return语句。
+
+11.指出下列转义序列的含义：
+a.\n    换行
+b.\\    打印'\'
+c.\"    打印'"'
+d.\t    跳过一个制表符
+
+对！

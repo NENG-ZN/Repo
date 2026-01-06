@@ -1,0 +1,75 @@
+2.6复习题
+在附录J中可以找到所有复习题的答案。
+
+1．C++程序的模块叫什么？
+答：函数
+对！
+
+2．下面的预处理器编译指令是做什么用的？
+#include <iostream>
+答：提供input和output相关的信息流标准库函数，
+可以等效为函数原型
+模糊！
+标准答案：这将导致在最终的编译之前，使用iostream文件的内容替换该编
+译指令。
+
+
+3．下面的语句是做什么用的？
+using namespace std
+答：使用名称空间为std内的函数，需要区分使用地点
+错！
+标准答案：它使得程序可以使用std名称空间中的定义。
+
+4．什么语句可以用来打印短语“Hello，world”，然后开始新的一
+行？
+答：
+using namspace std;
+cout << "Hello,world" << endl;
+对！
+
+5．什么语句可以用来创建名为cheeses的整数变量？
+答：int cheeses;
+对！
+
+6．什么语句可以用来将值32赋给变量cheeses？
+答：cheeses = 32;
+对！
+
+7．什么语句可以用来将从键盘输入的值读入变量cheeses中？
+答：cin >> cheeses;
+对！
+
+8．什么语句可以用来打印“We have X varieties of cheese,”，其中X
+为变量cheeses的当前值。
+答：
+X = cheeses;
+cout << "We have X varieties of cheese,";
+错！
+标准答案：cout << "We have" << cheeses << "varieties of cheese,"
+
+9．下面的函数原型指出了关于函数的哪些信息？
+int floop(double t);
+void rattle(int n);
+int prune(void);
+答：函数floop返回值为整型int，参数为一个双精度浮点型
+函数rattle返回值为空null，参数为一个整型
+函数prune返回值为整型int，参数为空
+对！
+
+10．定义函数时，在什么情况下不必使用关键字return？
+答：返回值为空null，或者函数头、函数原型为void XXX（）
+模糊！
+标准答案：当函数的返回类型为void时，不用在函数中使用return。然而，
+如果不提供返回值，则可以使用它：return
+
+11．假设您编写的main( )函数包含如下代码：
+cout << "Please enter your PIN: ";
+而编译器指出cout是一个未知标识符。导致这种问题的原因很可能
+是什么？指出3种修复这种问题的方法。
+答：
+1、没有在main()前，或者main()中使用using namespace std
+2、直接使用std::cout << ...即可
+3、？
+
+
+
